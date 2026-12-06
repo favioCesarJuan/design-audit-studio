@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "profile": "node-typescript-design-studio",
+  "rigidity": "standard",
+  "packs": ["ui-style", "legal-advisory"],
+  "ignorePaths": ["node_modules/**", "dist/**", ".audit-runs/**", ".studio-runs/**", "tests/fixtures/**"]
+}

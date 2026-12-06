@@ -1,0 +1,9 @@
+{
+  "framework": "ISS-Enterprise",
+  "version": "2.4.0",
+  "source": "/home/favio/Mis-proyectos/ISS-Enterprise",
+  "updatedAt": "2026-12-04T12:43:10.479Z",
+  "installedAt": "2026-11-20T22:28:55.274Z",
+  "securityAudit": "PASSED_QUADRUPLE_GATE",
+  "autoUpdated": true
+}

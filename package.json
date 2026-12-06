@@ -1,0 +1,35 @@
+{
+  "name": "design-audit-studio",
+  "version": "2.0.0",
+  "description": "Local multi-agent deterministic CLI & orchestration studio for Anti-AI-Slop UI/brand/video design and full-stack product, UX/UI, data, QA, and marketing audits.",
+  "type": "module",
+  "bin": {
+    "pas": "./dist/cli/index.js",
+    "das": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/unit/*.test.ts tests/integration/*.test.ts",
+    "test:unit": "tsx --test tests/unit/*.test.ts",
+    "test:integration": "tsx --test tests/integration/*.test.ts",
+    "pas": "tsx src/cli/index.ts"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "sharp": "^0.35.6",
+    "style-dictionary": "^5.8.0",
+    "svgo": "^4.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@types/node": "^22.10.0",
+    "playwright": "^1.65.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "displayedDataWeights": {
+    "domainRelevance": 0.25,
+    "cognitiveDensity": 0.20,
+    "formatAndUnits": 0.20,
+    "stateCompleteness": 0.20,
+    "traceability": 0.15
+  },
+  "requestedDataWeights": {
+    "dataMinimization": 0.30,
+    "frictionAndEffort": 0.25,
+    "logicalOrdering": 0.15,
+    "validationAndDefaults": 0.30
+  },
+  "overallScoreWeights": {
+    "functionalQa": 0.20,
+    "displayedData": 0.18,
+    "requestedData": 0.17,
+    "uxArt": 0.18,
+    "polishTheme": 0.12,
+    "marketingSeo": 0.15
+  }
+}

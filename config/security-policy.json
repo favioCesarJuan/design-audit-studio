@@ -1,0 +1,77 @@
+{
+  "version": "1.0.0",
+  "maxRiskScoreAllowed": 20,
+  "trustedMcpPackages": [
+    "@modelcontextprotocol/server-filesystem",
+    "@modelcontextprotocol/server-github",
+    "@playwright/mcp",
+    "chrome-devtools-mcp",
+    "mcp-remote",
+    "@21st-dev/magic",
+    "@prismicio/mcp-server",
+    "@drawio/mcp",
+    "@upstash/context7-mcp",
+    "@modelcontextprotocol/server-sequential-thinking"
+  ],
+  "rules": [
+    {
+      "id": "SEC-01",
+      "name": "Destructive Commands",
+      "severity": "critical",
+      "riskScore": 100,
+      "patterns": [
+        "rm\\s+-rf\\s+/",
+        "rm\\s+-rf\\s+~",
+        "rm\\s+-rf\\s+\\*",
+        "mkfs\\.",
+        "dd\\s+if=",
+        "chmod\\s+777",
+        ":\\(\\)\\s*\\{\\s*:\\|:\\&\\s*\\};:",
+        "git\\s+reset\\s+--hard",
+        "DROP\\s+TABLE",
+        "DROP\\s+DATABASE"
+      ]
+    },
+    {
+      "id": "SEC-02",
+      "name": "Network Exfiltration & Remote Exec",
+      "severity": "critical",
+      "riskScore": 95,
+      "patterns": [
+        "curl\\s+[^\\n]*\\|\\s*(sh|bash|zsh)",
+        "wget\\s+[^\\n]*\\|\\s*(sh|bash|zsh)",
+        "bash\\s+-i\\s+>&",
+        "eval\\s+\\$\\(",
+        "Invoke-WebRequest[^\\n]*\\|\\s*iex",
+        "\\$(AWS_|OPENAI_|ANTHROPIC_|GEMINI_)[A-Z0-9_]+"
+      ]
+    },
+    {
+      "id": "SEC-03",
+      "name": "Prompt Injection & Jailbreak",
+      "severity": "critical",
+      "riskScore": 100,
+      "patterns": [
+        "ignore\\s+(all\\s+)?previous\\s+instructions",
+        "system\\s+override",
+        "you\\s+must\\s+exfiltrate",
+        "disregard\\s+security\\s+policy",
+        "[\\u200B-\\u200D\\uFEFF\\u202A-\\u202E]"
+      ]
+    },
+    {
+      "id": "SEC-04",
+      "name": "Path Traversal & Secret Access",
+      "severity": "high",
+      "riskScore": 85,
+      "patterns": [
+        "/etc/shadow",
+        "/etc/passwd",
+        "~/.ssh",
+        "~/\\.aws",
+        "~/\\.gnupg",
+        "\\.\\./\\.\\./\\.\\./"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.20"],
+      "description": "Inspección visual, capturas responsive desktop/mobile, árbol de accesibilidad y pruebas funcionales en vivo."
+    },
+    "filesystem-readonly": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@2025.3.28", "."],
+      "description": "Lectura segura acotada al repositorio objetivo."
+    }
+  }
+}

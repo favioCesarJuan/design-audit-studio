@@ -1,0 +1,131 @@
+{
+  "version": "1.0.0",
+  "defaultRoutingMode": "auto",
+  "models": {
+    "argon": {
+      "id": "gemini-4-argon",
+      "displayName": "Gemini 4 Argon",
+      "strengths": [
+        "domain-comprehension",
+        "marketing-persuasion",
+        "ux-art-direction",
+        "cross-agent-arbitration",
+        "strategic-reporting"
+      ]
+    },
+    "hydrogen": {
+      "id": "gemini-4-hydrogen",
+      "displayName": "Gemini 4 Hydrogen",
+      "strengths": [
+        "live-functional-qa",
+        "dom-form-inspection",
+        "css-token-extraction",
+        "security-static-analysis",
+        "deterministic-hooks"
+      ]
+    }
+  },
+  "phaseRouting": {
+    "phase-0": {
+      "agentId": "domain-specialist",
+      "preferredModel": "argon",
+      "effort": "medium",
+      "rationale": "Comprensión profunda del modelo de negocio, ICP y Jobs-to-be-Done"
+    },
+    "phase-1": {
+      "agentId": "capability-scout",
+      "preferredModel": "hydrogen",
+      "effort": "medium",
+      "rationale": "Descubrimiento rápido de skills/hooks/MCPs y filtrado estático de seguridad"
+    },
+    "phase-2": {
+      "agentId": "functional-data-qa",
+      "preferredModel": "hydrogen",
+      "effort": "high",
+      "rationale": "Ejecución de pruebas funcionales en vivo, inspección DOM/consola y auditoría campo por campo"
+    },
+    "phase-3": {
+      "agentId": "ux-ui-art-director",
+      "secondaryAgentId": "design-polish-themer",
+      "preferredModel": "argon",
+      "technicalHelperModel": "hydrogen",
+      "effort": "high",
+      "rationale": "Argon lidera dirección de arte, inspiración y diseño de tema; Hydrogen extrae tokens CSS y valida contraste WCAG"
+    },
+    "phase-4": {
+      "agentId": "marketing-strategist",
+      "preferredModel": "argon",
+      "effort": "medium",
+      "rationale": "Evaluación de propuesta de valor, jerarquía persuasiva, microcopy de CTAs y SEO"
+    },
+    "phase-5": {
+      "agentId": "orchestrator",
+      "preferredModel": "argon",
+      "effort": "high",
+      "rationale": "Síntesis cruzada y resolución de conflictos interdisciplinarios (Consenso)"
+    },
+    "phase-6": {
+      "agentId": "orchestrator",
+      "preferredModel": "argon",
+      "effort": "high",
+      "rationale": "Redacción estructurada del Informe Detallado y priorización ejecutiva del Plan de Acción"
+    }
+  },
+  "hooksExecutionModel": {
+    "preferredModel": "hydrogen",
+    "effort": "medium",
+    "rationale": "Validación determinista de esquemas, hashes y verificación de evidencia"
+  },
+  "designPhaseRouting": {
+    "design-0": {
+      "agentId": "creative-director",
+      "preferredModel": "argon",
+      "effort": "medium",
+      "rationale": "Entrevista de proyecto, comprensión de marca e invariantes de diseño"
+    },
+    "design-1": {
+      "agentId": "inspiration-researcher",
+      "preferredModel": "argon",
+      "technicalHelperModel": "hydrogen",
+      "effort": "medium",
+      "rationale": "Argon deconstruye referencias 21st.dev/Mobbin/Stitch; Hydrogen indexa y sanea patrones"
+    },
+    "design-2": {
+      "agentId": "color-token-scientist",
+      "secondaryAgentId": "lighting-shadow-specialist",
+      "preferredModel": "hydrogen",
+      "effort": "high",
+      "rationale": "Matemática OKLCH, contraste APCA/WCAG, luz/sombras multicapa, W3C DTCG y DESIGN.md"
+    },
+    "design-3": {
+      "agentId": "brand-logo-architect",
+      "secondaryAgentId": "icon-imagery-artisan",
+      "preferredModel": "argon",
+      "technicalHelperModel": "hydrogen",
+      "effort": "high",
+      "rationale": "Argon dirige identidad visual; Hydrogen construye SVGs optimizados y rasterizaciones"
+    },
+    "design-4": {
+      "agentId": "layout-section-architect",
+      "secondaryAgentId": "component-engineer",
+      "preferredModel": "argon",
+      "technicalHelperModel": "hydrogen",
+      "effort": "high",
+      "rationale": "Argon compone variantes A/B/C y motion; Hydrogen fabrica componentes y bridges Stitch/Penpot/Figma"
+    },
+    "design-5": {
+      "agentId": "video-reel-producer",
+      "secondaryAgentId": "campaign-template-designer",
+      "preferredModel": "argon",
+      "technicalHelperModel": "hydrogen",
+      "effort": "high",
+      "rationale": "Argon guiona hooks y campañas; Hydrogen renderiza Remotion/FFmpeg y piezas gráficas"
+    },
+    "design-6": {
+      "agentId": "responsive-qa-critic",
+      "preferredModel": "hydrogen",
+      "effort": "high",
+      "rationale": "Testing multi-viewport, axe-core, Anti-Slop 20/20 y Lower-Deck Cold Review"
+    }
+  }
+}

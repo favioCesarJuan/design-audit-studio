@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "contrast": {
+    "apca": {
+      "bodyMinLc": 75,
+      "uiMinLc": 60,
+      "largeMinLc": 45
+    },
+    "wcag": {
+      "aaNormal": 4.5,
+      "aaaNormal": 7.0,
+      "aaLarge": 3.0
+    }
+  },
+  "proportions": {
+    "dominantBase": 60,
+    "structuralIdentity": 30,
+    "vitalAccent": 10
+  },
+  "lighting": {
+    "globalLightAngleDeg": 135,
+    "elevationLevels": [0, 1, 2, 3, 4, 5],
+    "darkModeStrategy": "surface-luminance-and-specular-top-border",
+    "forbidCenteredNeonGlow": true
+  },
+  "motion": {
+    "gpuPropertiesOnly": ["transform", "opacity"],
+    "tactilePressScale": 0.98,
+    "durationsMs": {
+      "instant": 90,
+      "fast": 160,
+      "base": 240,
+      "editorial": 420
+    },
+    "easings": {
+      "standard": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "exit": "cubic-bezier(0.4, 0, 1, 1)",
+      "spring": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "requireReducedMotionMediaQuery": true
+  },
+  "svgBudgets": {
+    "maxLogoBytes": 65536,
+    "maxIconBytes": 8192,
+    "iconViewBox": "0 0 24 24",
+    "iconStrokeWidth": 1.75
+  }
+}

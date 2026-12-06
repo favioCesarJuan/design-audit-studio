@@ -1,0 +1,21 @@
+{
+  "version": "2.1.0",
+  "projectName": "design-audit-studio",
+  "generatedAt": "2026-11-20T22:30:00.000Z",
+  "interviewCompleted": false,
+  "lifecycle": "Active",
+  "archetype": "BACKEND_API_ONLY",
+  "domain": "CLI / DevTool — Multi-Agent Design & Audit Studio",
+  "summary": "Dual deterministic CLI & multi-agent studio for Anti-AI-Slop UI/brand/video design and full-stack product/UX/QA/marketing audits.",
+  "invariants": "Preserve Hydrogen executionModel in .agents/hooks.json; strict TypeScript compilation; KISS modularity.",
+  "nonGoals": "Never overwrite src/hooks/*.hook.ts contracts or Hydrogen runtime .agents/hooks.json.",
+  "architecturePattern": "Hydrogen Phase-Gated Multi-Agent Pipeline (TypeScript)",
+  "verificationCommands": {
+    "language": "typescript",
+    "testCommand": "pnpm test",
+    "lintCommand": "pnpm run typecheck",
+    "buildCommand": "pnpm run build"
+  },
+  "shieldRigidity": "standard",
+  "theme": "local"
+}

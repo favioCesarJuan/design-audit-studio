@@ -1,0 +1,8 @@
+{
+  "name": "acme-invoice-flow",
+  "version": "0.1.0",
+  "description": "B2B SaaS invoicing and cashflow analytics platform for freelancers and agencies.",
+  "dependencies": {
+    "react": "^19.0.0"
+  }
+}

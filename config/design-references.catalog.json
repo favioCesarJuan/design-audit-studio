@@ -1,0 +1,351 @@
+{
+  "version": "2.0.0",
+  "archetypes": {
+    "b2b-saas-analytics": {
+      "label": "B2B SaaS & Analytics",
+      "references": ["Linear", "Stripe Dashboard", "PostHog"],
+      "artDirection": "Superficies neutras de alto contraste, densidad de datos controlada con tipografía tabular y acento único de alta visibilidad para acciones primarias.",
+      "typography": {
+        "display": "\"Inter\", \"Plus Jakarta Sans\", system-ui, sans-serif",
+        "sans": "\"Inter\", system-ui, -apple-system, sans-serif",
+        "mono": "\"JetBrains Mono\", \"Fira Code\", monospace"
+      },
+      "palette": {
+        "light": {
+          "bg": "#F8FAFC",
+          "surface": "#FFFFFF",
+          "surfaceElevated": "#F1F5F9",
+          "textPrimary": "#0F172A",
+          "textSecondary": "#475569",
+          "border": "#CBD5E1",
+          "brand": "#2563EB",
+          "brandHover": "#1D4ED8",
+          "onBrand": "#FFFFFF",
+          "success": "#15803D",
+          "warning": "#B45309",
+          "danger": "#B91C1C",
+          "info": "#0369A1"
+        },
+        "dark": {
+          "bg": "#0B1120",
+          "surface": "#111827",
+          "surfaceElevated": "#1E293B",
+          "textPrimary": "#F8FAFC",
+          "textSecondary": "#CBD5E1",
+          "border": "#334155",
+          "brand": "#60A5FA",
+          "brandHover": "#93C5FD",
+          "onBrand": "#0F172A",
+          "success": "#4ADE80",
+          "warning": "#FBBF24",
+          "danger": "#F87171",
+          "info": "#38BDF8"
+        }
+      },
+      "radius": { "sm": "4px", "md": "8px", "lg": "12px", "pill": "9999px" }
+    },
+    "fintech-payments": {
+      "label": "Fintech & Payments",
+      "references": ["Stripe", "Wise", "Mercury"],
+      "artDirection": "Claridad fiduciaria, jerarquía numérica estricta (tabular-nums), tonos pizarra y esmeralda sobrios con estados semánticos inequívocos.",
+      "typography": {
+        "display": "\"Plus Jakarta Sans\", \"Inter\", system-ui, sans-serif",
+        "sans": "\"Inter\", system-ui, sans-serif",
+        "mono": "\"IBM Plex Mono\", \"JetBrains Mono\", monospace"
+      },
+      "palette": {
+        "light": {
+          "bg": "#F9FAFB",
+          "surface": "#FFFFFF",
+          "surfaceElevated": "#F3F4F6",
+          "textPrimary": "#111827",
+          "textSecondary": "#4B5563",
+          "border": "#D1D5DB",
+          "brand": "#0F766E",
+          "brandHover": "#115E59",
+          "onBrand": "#FFFFFF",
+          "success": "#15803D",
+          "warning": "#B45309",
+          "danger": "#B91C1C",
+          "info": "#0369A1"
+        },
+        "dark": {
+          "bg": "#090D16",
+          "surface": "#111827",
+          "surfaceElevated": "#1F2937",
+          "textPrimary": "#F9FAFB",
+          "textSecondary": "#D1D5DB",
+          "border": "#374151",
+          "brand": "#2DD4BF",
+          "brandHover": "#5EEAD4",
+          "onBrand": "#042F2E",
+          "success": "#4ADE80",
+          "warning": "#FBBF24",
+          "danger": "#F87171",
+          "info": "#38BDF8"
+        }
+      },
+      "radius": { "sm": "4px", "md": "6px", "lg": "10px", "pill": "9999px" }
+    },
+    "developer-tools": {
+      "label": "Developer Tools & Infrastructure",
+      "references": ["Vercel", "Raycast", "Supabase"],
+      "artDirection": "Estética técnica de precisión, bordes sutiles 1px, alto contraste monocromático con acento eléctrico controlado.",
+      "typography": {
+        "display": "\"Geist\", \"Inter\", system-ui, sans-serif",
+        "sans": "\"Inter\", system-ui, sans-serif",
+        "mono": "\"JetBrains Mono\", monospace"
+      },
+      "palette": {
+        "light": {
+          "bg": "#FAFAFA",
+          "surface": "#FFFFFF",
+          "surfaceElevated": "#F4F4F5",
+          "textPrimary": "#18181B",
+          "textSecondary": "#52525B",
+          "border": "#D4D4D8",
+          "brand": "#4F46E5",
+          "brandHover": "#4338CA",
+          "onBrand": "#FFFFFF",
+          "success": "#15803D",
+          "warning": "#B45309",
+          "danger": "#B91C1C",
+          "info": "#0369A1"
+        },
+        "dark": {
+          "bg": "#09090B",
+          "surface": "#18181B",
+          "surfaceElevated": "#27272A",
+          "textPrimary": "#FAFAFA",
+          "textSecondary": "#D4D4D8",
+          "border": "#3F3F46",
+          "brand": "#818CF8",
+          "brandHover": "#A5B4FC",
+          "onBrand": "#1E1B4B",
+          "success": "#4ADE80",
+          "warning": "#FBBF24",
+          "danger": "#F87171",
+          "info": "#38BDF8"
+        }
+      },
+      "radius": { "sm": "4px", "md": "6px", "lg": "8px", "pill": "9999px" }
+    },
+    "healthcare-clinical": {
+      "label": "Healthcare & Clinical Systems",
+      "references": ["One Medical", "Epic MyChart Modern", "Linear Health"],
+      "artDirection": "Claridad clínica serena con superficies tintadas de muy bajo deslumbramiento, jerarquía legible para datos médicos y estados semánticos inequívocos.",
+      "typography": {
+        "display": "\"Plus Jakarta Sans\", \"Inter\", system-ui, sans-serif",
+        "sans": "\"Inter\", system-ui, sans-serif",
+        "mono": "\"IBM Plex Mono\", \"JetBrains Mono\", monospace"
+      },
+      "palette": {
+        "light": {
+          "bg": "#F7FAFA",
+          "surface": "#FFFFFF",
+          "surfaceElevated": "#EDF4F5",
+          "textPrimary": "#0F2429",
+          "textSecondary": "#3F5960",
+          "border": "#C5D7DB",
+          "brand": "#0E6B74",
+          "brandHover": "#0B565E",
+          "onBrand": "#FFFFFF",
+          "success": "#15803D",
+          "warning": "#B45309",
+          "danger": "#B91C1C",
+          "info": "#0369A1"
+        },
+        "dark": {
+          "bg": "#091418",
+          "surface": "#102026",
+          "surfaceElevated": "#183038",
+          "textPrimary": "#F0F8F9",
+          "textSecondary": "#B6CDD3",
+          "border": "#2A4750",
+          "brand": "#4DD0DE",
+          "brandHover": "#7BE0EB",
+          "onBrand": "#062024",
+          "success": "#4ADE80",
+          "warning": "#FBBF24",
+          "danger": "#F87171",
+          "info": "#38BDF8"
+        }
+      },
+      "radius": { "sm": "6px", "md": "10px", "lg": "14px", "pill": "9999px" }
+    },
+    "editorial-content-media": {
+      "label": "Editorial, Research & Media",
+      "references": ["Stripe Press", "The Pudding", "Aeon"],
+      "recommended21stPatterns": ["hover-expand-gallery", "timeline-rail", "hover-image-list"],
+      "artDirection": "Ritmo editorial de lectura larga, papel técnico neutro de alto contraste, display serif con carácter y acento carmesí contenido para destacar argumentos y cifras.",
+      "typography": {
+        "display": "\"Newsreader\", \"Fraunces\", Georgia, serif",
+        "sans": "\"Inter\", system-ui, sans-serif",
+        "mono": "\"IBM Plex Mono\", monospace"
+      },
+      "palette": {
+        "light": {
+          "bg": "#F8F9FA",
+          "surface": "#FFFFFF",
+          "surfaceElevated": "#F2EFE9",
+          "textPrimary": "#1A1816",
+          "textSecondary": "#57524C",
+          "border": "#D8D1C7",
+          "brand": "#9B2C2C",
+          "brandHover": "#7F1D1D",
+          "onBrand": "#FFFFFF",
+          "success": "#15803D",
+          "warning": "#B45309",
+          "danger": "#B91C1C",
+          "info": "#0369A1"
+        },
+        "dark": {
+          "bg": "#121110",
+          "surface": "#1C1A18",
+          "surfaceElevated": "#292623",
+          "textPrimary": "#F7F4EF",
+          "textSecondary": "#CFC8BE",
+          "border": "#3F3A35",
+          "brand": "#F28B82",
+          "brandHover": "#F7ACA6",
+          "onBrand": "#2B0C0C",
+          "success": "#4ADE80",
+          "warning": "#FBBF24",
+          "danger": "#F87171",
+          "info": "#38BDF8"
+        }
+      },
+      "radius": { "sm": "2px", "md": "4px", "lg": "8px", "pill": "9999px" }
+    },
+    "consumer-mobile-wellness": {
+      "label": "Consumer Mobile & Personal Wellness",
+      "references": ["Oura", "Headspace", "Day One"],
+      "artDirection": "Superficies cálidas y táctiles de bajo contraste brusco, micro-jerarquía calmada, objetivos táctiles generosos y acento ciruela sobrio.",
+      "typography": {
+        "display": "\"Fraunces\", \"Plus Jakarta Sans\", system-ui, sans-serif",
+        "sans": "\"Plus Jakarta Sans\", \"Inter\", system-ui, sans-serif",
+        "mono": "\"JetBrains Mono\", monospace"
+      },
+      "palette": {
+        "light": {
+          "bg": "#FAF7F9",
+          "surface": "#FFFFFF",
+          "surfaceElevated": "#F3ECF1",
+          "textPrimary": "#23192D",
+          "textSecondary": "#5A4B69",
+          "border": "#DDD0E0",
+          "brand": "#7C3A6E",
+          "brandHover": "#642D58",
+          "onBrand": "#FFFFFF",
+          "success": "#15803D",
+          "warning": "#B45309",
+          "danger": "#B91C1C",
+          "info": "#0369A1"
+        },
+        "dark": {
+          "bg": "#120E18",
+          "surface": "#1C1624",
+          "surfaceElevated": "#2A2135",
+          "textPrimary": "#F7F2FA",
+          "textSecondary": "#CFC3DA",
+          "border": "#413452",
+          "brand": "#E2A3D3",
+          "brandHover": "#EDC0E2",
+          "onBrand": "#2A0F24",
+          "success": "#4ADE80",
+          "warning": "#FBBF24",
+          "danger": "#F87171",
+          "info": "#38BDF8"
+        }
+      },
+      "radius": { "sm": "8px", "md": "12px", "lg": "18px", "pill": "9999px" }
+    },
+    "ecommerce-marketplace": {
+      "label": "E-Commerce & Marketplace",
+      "references": ["Aesop", "Shopify Polaris", "Linear Commerce"],
+      "recommended21stPatterns": ["bento-monochrome", "hover-expand-gallery", "command-menu"],
+      "artDirection": "Exhibición limpia centrada en producto y precio tabular, fondo cálido neutro y acento ámbar profundo para CTAs de compra inequívocos.",
+      "typography": {
+        "display": "\"Fraunces\", \"Plus Jakarta Sans\", Georgia, serif",
+        "sans": "\"Inter\", system-ui, sans-serif",
+        "mono": "\"IBM Plex Mono\", monospace"
+      },
+      "palette": {
+        "light": {
+          "bg": "#FAFAF8",
+          "surface": "#FFFFFF",
+          "surfaceElevated": "#F3F2EE",
+          "textPrimary": "#18181B",
+          "textSecondary": "#52525B",
+          "border": "#D6D3CD",
+          "brand": "#B45309",
+          "brandHover": "#92400E",
+          "onBrand": "#FFFFFF",
+          "success": "#15803D",
+          "warning": "#B45309",
+          "danger": "#B91C1C",
+          "info": "#0369A1"
+        },
+        "dark": {
+          "bg": "#11100E",
+          "surface": "#1B1917",
+          "surfaceElevated": "#292524",
+          "textPrimary": "#FAF9F6",
+          "textSecondary": "#D4CFC7",
+          "border": "#44403C",
+          "brand": "#F59E0B",
+          "brandHover": "#FBBF24",
+          "onBrand": "#231502",
+          "success": "#4ADE80",
+          "warning": "#FBBF24",
+          "danger": "#F87171",
+          "info": "#38BDF8"
+        }
+      },
+      "radius": { "sm": "4px", "md": "8px", "lg": "12px", "pill": "9999px" }
+    },
+    "education-community": {
+      "label": "Education, Learning & Community",
+      "references": ["Brilliant", "Khan Academy", "Notion"],
+      "artDirection": "Estructura didáctica clara, lectura cómoda en sesiones prolongadas, indicadores de progreso nítidos y acento azul cobalto de alta accesibilidad.",
+      "typography": {
+        "display": "\"Plus Jakarta Sans\", \"Inter\", system-ui, sans-serif",
+        "sans": "\"Inter\", system-ui, sans-serif",
+        "mono": "\"JetBrains Mono\", monospace"
+      },
+      "palette": {
+        "light": {
+          "bg": "#F8F9FC",
+          "surface": "#FFFFFF",
+          "surfaceElevated": "#EEF2FA",
+          "textPrimary": "#131D35",
+          "textSecondary": "#47556F",
+          "border": "#CBD5E6",
+          "brand": "#1D4ED8",
+          "brandHover": "#1E40AF",
+          "onBrand": "#FFFFFF",
+          "success": "#15803D",
+          "warning": "#B45309",
+          "danger": "#B91C1C",
+          "info": "#0369A1"
+        },
+        "dark": {
+          "bg": "#0B1120",
+          "surface": "#131C31",
+          "surfaceElevated": "#1E2B48",
+          "textPrimary": "#F4F7FC",
+          "textSecondary": "#C5D0E6",
+          "border": "#32446B",
+          "brand": "#7AA7FF",
+          "brandHover": "#9EC0FF",
+          "onBrand": "#0A1B3D",
+          "success": "#4ADE80",
+          "warning": "#FBBF24",
+          "danger": "#F87171",
+          "info": "#38BDF8"
+        }
+      },
+      "radius": { "sm": "6px", "md": "10px", "lg": "14px", "pill": "9999px" }
+    }
+  }
+}

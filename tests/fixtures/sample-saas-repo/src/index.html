@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>App</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Welcome to Our Platform</h1>
+    <p>The best solution for your business needs.</p>
+    <button class="btn-primary">Submit</button>
+  </header>
+
+  <main>
+    <section class="metrics-card">
+      <h2>Ingresos</h2>
+      <p class="metric-value">12500</p>
+      <p class="metric-date">2026-11-15T20:51:35Z</p>
+      <span class="internal-id">usr_99481a7b-4f12</span>
+    </section>
+
+    <section class="signup-section">
+      <h2>Crear cuenta</h2>
+      <form id="signup-form" action="/api/register" method="post">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="text" required />
+
+        <label for="confirm_email">Confirmar Email</label>
+        <input id="confirm_email" name="confirm_email" type="text" required />
+
+        <label for="phone">Teléfono personal</label>
+        <input id="phone" name="phone" type="text" required />
+
+        <label for="tax_id">DNI / Tax ID</label>
+        <input id="tax_id" name="tax_id" type="text" required />
+
+        <label for="company">Empresa</label>
+        <input id="company" name="company" type="text" />
+
+        <label for="referral">¿Cómo nos conociste?</label>
+        <input id="referral" name="referral" type="text" />
+
+        <button type="submit">Continuar</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

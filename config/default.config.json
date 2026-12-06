@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "pipeline": {
+    "strictMode": true,
+    "maxSubagentRetries": 2,
+    "phaseTimeoutMs": 60000,
+    "enforceZeroRepoMutation": true
+  },
+  "inspection": {
+    "viewports": {
+      "desktop": { "width": 1440, "height": 900 },
+      "mobile": { "width": 390, "height": 844 }
+    },
+    "maxRoutesToInspect": 15,
+    "captureScreenshots": true
+  },
+  "securityGate": {
+    "allowExternalRegistries": false,
+    "trustedRegistries": ["https://skills.sh/api/v1"],
+    "blockShellExecutionInSkills": true,
+    "maxRiskScoreAllowed": 20
+  },
+  "thresholds": {
+    "wcagNormalTextRatio": 4.5,
+    "wcagLargeTextRatio": 3.0,
+    "maxRecommendedFormFields": 5,
+    "maxCognitiveDensityItemsPerCard": 7
+  }
+}

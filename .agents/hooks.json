@@ -1,0 +1,79 @@
+{
+  "version": "1.0.0",
+  "executionModel": "hydrogen",
+  "failClosed": true,
+  "hooks": [
+    {
+      "name": "pre-phase",
+      "stage": "before_phase",
+      "module": "src/hooks/pre-phase.hook.ts",
+      "exitCodeOnFail": 2
+    },
+    {
+      "name": "skill-security-gate",
+      "stage": "phase_1_capability_discovery",
+      "module": "src/hooks/skill-security-gate.hook.ts",
+      "exitCodeOnFail": 3
+    },
+    {
+      "name": "post-subagent",
+      "stage": "after_subagent",
+      "module": "src/hooks/post-subagent.hook.ts",
+      "exitCodeOnFail": 2
+    },
+    {
+      "name": "schema-validator",
+      "stage": "after_subagent",
+      "module": "src/hooks/schema-validator.hook.ts",
+      "exitCodeOnFail": 2
+    },
+    {
+      "name": "evidence-verifier",
+      "stage": "after_subagent",
+      "module": "src/hooks/evidence-verifier.hook.ts",
+      "exitCodeOnFail": 2
+    },
+    {
+      "name": "repo-immutability",
+      "stage": "after_phase",
+      "module": "src/hooks/repo-immutability.hook.ts",
+      "exitCodeOnFail": 2
+    },
+    {
+      "name": "brief-gate",
+      "stage": "before_design",
+      "module": "src/hooks/design/brief-gate.hook.ts",
+      "exitCodeOnFail": 2
+    },
+    {
+      "name": "color-apca-wcag-gate",
+      "stage": "after_tokens",
+      "module": "src/hooks/design/color-apca-wcag-gate.hook.ts",
+      "exitCodeOnFail": 2
+    },
+    {
+      "name": "lighting-motion-budget",
+      "stage": "after_lighting_motion",
+      "module": "src/hooks/design/lighting-motion-budget.hook.ts",
+      "exitCodeOnFail": 2
+    },
+    {
+      "name": "svg-asset-integrity",
+      "stage": "after_vector_assets",
+      "module": "src/hooks/design/svg-asset-integrity.hook.ts",
+      "exitCodeOnFail": 2
+    },
+    {
+      "name": "anti-slop-design-gate",
+      "stage": "after_variants",
+      "module": "src/hooks/design/anti-slop-design-gate.hook.ts",
+      "exitCodeOnFail": 2
+    },
+    {
+      "name": "responsive-media-gate",
+      "stage": "after_qa_and_media",
+      "module": "src/hooks/design/responsive-media-gate.hook.ts",
+      "exitCodeOnFail": 2
+    }
+  ]
+}

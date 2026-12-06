@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.audit-runs/
+.studio-runs/
+audits/
+.pas-backup/
+*.log
+.DS_Store
+
+# Agent Runtime, Backups & Private Local Themes
+.agents/.env
+.agents/theme.local.json
+.agent-theme.local.json
+.agents.backup.*
+.agents/.circuit_state.json
