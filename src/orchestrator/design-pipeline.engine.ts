@@ -39,6 +39,8 @@ export interface DesignPipelineOptions {
   withReel?: boolean;
   reelFormat?: VideoFormat;
   reelDurationScale?: number;
+  burnCaptions?: boolean;
+  runLiveQa?: boolean;
 }
 
 export async function runDesignPipeline(options: DesignPipelineOptions): Promise<StudioRunManifest> {
@@ -214,6 +216,7 @@ export async function runDesignPipeline(options: DesignPipelineOptions): Promise
           tokens: colorOut.payload.tokens,
           format: options.reelFormat ?? '9x16',
           durationScale: options.reelDurationScale ?? 0.35,
+          burnCaptions: options.burnCaptions,
         }),
         gateway
       )
@@ -224,7 +227,11 @@ export async function runDesignPipeline(options: DesignPipelineOptions): Promise
   // Stage 6: Responsive QA & Lower-Deck Cold Review + Workbench HTML
   const m6 = modelRouter.resolveForPhase('design-6', routingMode);
   const qaOut = await new ResponsiveQaCriticAgent().execute(
-    sliceContextForSubagent(runId, 'design-6', null, m6, { variants: layoutOut.payload.variants }),
+    sliceContextForSubagent(runId, 'design-6', null, m6, {
+      variants: layoutOut.payload.variants,
+      runLivePlaywright: options.runLiveQa ?? false,
+      locale: options.brief.locale ?? 'es',
+    }),
     gateway
   );
 

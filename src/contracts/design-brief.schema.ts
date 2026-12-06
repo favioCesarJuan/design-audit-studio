@@ -23,10 +23,15 @@ export const BrandPersonalitySchema = z.enum([
 ]);
 export type BrandPersonality = z.infer<typeof BrandPersonalitySchema>;
 
+export const BriefLocaleSchema = z.enum(['es', 'en', 'it', 'fr', 'pt', 'de']);
+export type BriefLocale = z.infer<typeof BriefLocaleSchema>;
+
 export const DesignBriefSchema = z.object({
   version: z.literal('1.0.0').default('1.0.0'),
   projectName: z.string().min(2),
   vertical: z.string().min(2),
+  locale: BriefLocaleSchema.optional(),
+  enableScrollMotion: z.boolean().optional(),
   summary: z.string().min(10),
   targetAudience: z.string().min(5),
   brandPersonality: BrandPersonalitySchema,

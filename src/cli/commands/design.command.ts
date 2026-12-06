@@ -1,5 +1,6 @@
 import path from 'node:path';
 import type { RoutingMode } from '../../contracts/common.schema.js';
+import type { BriefLocale } from '../../contracts/design-brief.schema.js';
 import { runDesignBriefWizard } from '../../engines/design-brief.engine.js';
 import { HookBlockedError } from '../../hooks/hook-runner.js';
 import { runDesignPipeline } from '../../orchestrator/design-pipeline.engine.js';
@@ -9,10 +10,13 @@ export interface DesignCommandArgs {
   brief?: string;
   projectName?: string;
   vertical?: string;
+  locale?: BriefLocale;
   out?: string;
   mode?: RoutingMode;
   withCampaign?: boolean;
   withReel?: boolean;
+  burnCaptions?: boolean;
+  liveQa?: boolean;
   yes?: boolean;
 }
 
@@ -21,6 +25,7 @@ export async function runDesignCommand(args: DesignCommandArgs): Promise<number>
     fromFile: args.brief,
     projectName: args.projectName,
     vertical: args.vertical,
+    locale: args.locale,
     yes: args.yes ?? !args.brief,
   });
 
@@ -33,6 +38,8 @@ export async function runDesignCommand(args: DesignCommandArgs): Promise<number>
       routingMode: args.mode ?? 'auto',
       withCampaign: args.withCampaign,
       withReel: args.withReel,
+      burnCaptions: args.burnCaptions,
+      runLiveQa: args.liveQa,
     });
     logger.info(`Diseño completado (${manifest.runId}).`);
     logger.info(`Workbench: ${manifest.deliverables?.workbenchHtmlPath ?? ''}`);

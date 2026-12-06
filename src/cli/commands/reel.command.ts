@@ -10,6 +10,7 @@ export interface ReelCommandArgs {
   projectName?: string;
   format?: VideoFormat;
   engine?: 'auto' | 'remotion' | 'ffmpeg';
+  burnCaptions?: boolean;
   out?: string;
 }
 
@@ -20,6 +21,7 @@ export async function runReelCommand(args: ReelCommandArgs): Promise<number> {
   const res = await runReelProductionEngine(outDir, brief, colorOut.tokens, {
     format: args.format ?? '9x16',
     engine: args.engine ?? 'auto',
+    burnCaptions: args.burnCaptions,
   });
   logger.info(`Reel generado (${res.renderResult.engineUsed}): ${res.renderResult.mp4Path}`);
   logger.info(`Subtítulos SRT: ${res.renderResult.srtPath}`);

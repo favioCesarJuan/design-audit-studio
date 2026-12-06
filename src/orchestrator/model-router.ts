@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
-import path from 'node:path';
 import type { ModelAssignment, ModelTier, RoutingMode } from '../contracts/common.schema.js';
+import { resolvePackagePath } from '../utils/package-root.js';
 
 export interface PhaseRoutingConfigEntry {
   agentId: string;
@@ -31,7 +31,7 @@ export class ModelRouter {
   constructor(private readonly config: ModelsConfig) {}
 
   static async loadFromConfig(configPath?: string): Promise<ModelRouter> {
-    const resolved = configPath ?? path.resolve(process.cwd(), 'config/models.config.json');
+    const resolved = configPath ?? resolvePackagePath('config', 'models.config.json');
     const raw = await readFile(resolved, 'utf-8');
     const parsed = JSON.parse(raw) as ModelsConfig;
     return new ModelRouter(parsed);

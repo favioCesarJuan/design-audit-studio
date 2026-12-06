@@ -14,6 +14,7 @@ import {
   tuneLightnessForContrast,
 } from '../utils/apca-oklch.js';
 import { contrastRatio } from '../utils/wcag-contrast.js';
+import { resolvePackagePath } from '../utils/package-root.js';
 import { selectArchetypeKey } from './inspiration-theme.engine.js';
 
 export interface ColorScienceOutput {
@@ -55,7 +56,7 @@ function pickHarmony(brief: DesignBrief): ColorHarmony {
 }
 
 export async function runColorScienceEngine(outDir: string, brief: DesignBrief): Promise<ColorScienceOutput> {
-  const catalogRaw = await readFile(path.resolve(process.cwd(), 'config/design-references.catalog.json'), 'utf-8');
+  const catalogRaw = await readFile(resolvePackagePath('config', 'design-references.catalog.json'), 'utf-8');
   const catalog = JSON.parse(catalogRaw) as CatalogFile;
   const archetypeKey = selectArchetypeKey(brief.vertical);
   const archetype = catalog.archetypes[archetypeKey] ?? Object.values(catalog.archetypes)[0]!;
@@ -77,12 +78,12 @@ export async function runColorScienceEngine(outDir: string, brief: DesignBrief):
   const lightTextSecondary = tuneLightnessForContrast('#475569', lightSurface, 4.5, 60);
   const lightOnBrand = contrastRatio('#FFFFFF', lightBrand) >= 4.5 ? '#FFFFFF' : '#0F1117';
 
-  const darkBg = '#0F1117';
+  const darkBg = oklchToHex({ l: 0.14, c: Math.min(0.012, Math.max(0.004, seedOklch.c * 0.16)), h: hues.primary });
   const darkSurface = oklchToHex({ l: 0.19, c: 0.015, h: hues.primary });
   const darkSurfaceElevated = oklchToHex({ l: 0.24, c: 0.02, h: hues.primary });
   const darkBorder = oklchToHex({ l: 0.30, c: 0.02, h: hues.primary });
   const darkBrand = tuneLightnessForContrast(
-    oklchToHex({ l: 0.72, c: Math.min(0.18, Math.max(0.08, seedOklch.c)), h: hues.primary }),
+    oklchToHex({ l: 0.74, c: Math.min(0.18, Math.max(0.08, seedOklch.c)), h: hues.primary }),
     darkBg,
     4.5,
     60
@@ -90,7 +91,8 @@ export async function runColorScienceEngine(outDir: string, brief: DesignBrief):
   const darkBrandHover = oklchToHex({ l: 0.80, c: Math.min(0.18, seedOklch.c), h: hues.primary });
   const darkTextPrimary = tuneLightnessForContrast('#F8FAFC', darkBg, 7.0, 75);
   const darkTextSecondary = tuneLightnessForContrast('#CBD5E1', darkSurface, 4.5, 60);
-  const darkOnBrand = contrastRatio('#0F1117', darkBrand) >= 4.5 ? '#0F1117' : '#FFFFFF';
+  const darkOnBrand =
+    contrastRatio(darkBg, darkBrand) >= contrastRatio('#FFFFFF', darkBrand) ? darkBg : '#FFFFFF';
 
   const lightPalette: Record<string, string> = {
     bg: lightBg,

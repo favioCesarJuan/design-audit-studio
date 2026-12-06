@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
-import path from 'node:path';
 import type { CapabilityEntry, SecurityDecision } from '../contracts/phase1-capabilities.schema.js';
+import { resolvePackagePath } from '../utils/package-root.js';
 import type { DeterministicHook, HookErrorDetail, HookResult } from './hook-runner.js';
 
 export interface SecurityRule {
@@ -102,7 +102,7 @@ export class SkillSecurityGateHook implements DeterministicHook<SkillSecurityGat
   readonly name = 'skill-security-gate' as const;
 
   async loadPolicy(policyPath?: string): Promise<SecurityPolicy> {
-    const resolved = policyPath ?? path.resolve(process.cwd(), 'config/security-policy.json');
+    const resolved = policyPath ?? resolvePackagePath('config', 'security-policy.json');
     const raw = await readFile(resolved, 'utf-8');
     return JSON.parse(raw) as SecurityPolicy;
   }

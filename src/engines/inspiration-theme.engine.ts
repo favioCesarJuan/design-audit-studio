@@ -4,6 +4,7 @@ import type { DomainDigest, Finding } from '../contracts/common.schema.js';
 import type { Phase3Payload } from '../contracts/phase3-ux-theme.schema.js';
 import type { RepoScanResult } from '../discovery/repo-scanner.js';
 import { contrastRatio, meetsWcagAA, parseColor } from '../utils/wcag-contrast.js';
+import { resolvePackagePath } from '../utils/package-root.js';
 import {
   auditCssAntiSlop,
   createEmptyAntiSlopSummary,
@@ -69,7 +70,7 @@ export async function runInspirationAndThemeEngine(
   repoScan: RepoScanResult | null,
   uxAntiSlopSummary?: AntiSlopSummary
 ): Promise<Phase3Payload> {
-  const catalogPath = path.resolve(process.cwd(), 'config/design-references.catalog.json');
+  const catalogPath = resolvePackagePath('config', 'design-references.catalog.json');
   const catalogRaw = await readFile(catalogPath, 'utf-8');
   const catalog = JSON.parse(catalogRaw) as DesignCatalog;
 

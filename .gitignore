@@ -13,3 +13,6 @@ audits/
 .agent-theme.local.json
 .agents.backup.*
 .agents/.circuit_state.json
+
+# Local Netlify folder
+.netlify

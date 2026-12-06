@@ -4,6 +4,7 @@ import readline from 'node:readline/promises';
 import process from 'node:process';
 import {
   type BrandPersonality,
+  type BriefLocale,
   type DeliverableKind,
   type DesignBrief,
   DesignBriefSchema,
@@ -13,6 +14,8 @@ import {
 export interface BriefWizardOptions {
   projectName?: string;
   vertical?: string;
+  locale?: BriefLocale;
+  enableScrollMotion?: boolean;
   yes?: boolean;
   fromFile?: string;
 }
@@ -42,6 +45,8 @@ export function buildDefaultBrief(overrides: Partial<DesignBrief> = {}): DesignB
     version: '1.0.0',
     projectName: overrides.projectName ?? 'Studio Project',
     vertical: overrides.vertical ?? 'b2b-saas-analytics',
+    locale: overrides.locale,
+    enableScrollMotion: overrides.enableScrollMotion,
     summary: overrides.summary ?? 'Plataforma digital de alta claridad diseñada sin plantillas genéricas ni AI-slop.',
     targetAudience: overrides.targetAudience ?? 'Equipos técnicos, diseñadores y usuarios finales exigentes',
     brandPersonality: overrides.brandPersonality ?? 'editorial-architectural',
@@ -87,6 +92,8 @@ export async function runDesignBriefWizard(options: BriefWizardOptions = {}): Pr
     return buildDefaultBrief({
       projectName: options.projectName,
       vertical: options.vertical,
+      locale: options.locale,
+      enableScrollMotion: options.enableScrollMotion,
       interviewCompleted: Boolean(options.yes),
     });
   }

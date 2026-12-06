@@ -13,6 +13,7 @@ export interface VideoReelContext {
   format?: VideoFormat;
   engine?: 'auto' | 'remotion' | 'ffmpeg';
   durationScale?: number;
+  burnCaptions?: boolean;
 }
 
 export interface VideoReelResult {
@@ -37,6 +38,7 @@ export class VideoReelProducerAgent implements SpecializedAgent<VideoReelContext
       format: input.context.format,
       engine: input.context.engine,
       durationScale: input.context.durationScale,
+      burnCaptions: input.context.burnCaptions,
     });
     return {
       agentId: this.manifest.id,

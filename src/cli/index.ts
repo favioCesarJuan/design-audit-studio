@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
 import type { RoutingMode } from '../contracts/common.schema.js';
+import type { BriefLocale } from '../contracts/design-brief.schema.js';
 import type { VideoFormat } from '../contracts/reel-campaign.schema.js';
 import type { LlmProviderName } from '../orchestrator/llm-gateway.js';
 import { runApplyThemeCommand } from './commands/apply-theme.command.js';
@@ -11,32 +12,40 @@ import { runCampaignCommand } from './commands/campaign.command.js';
 import { runComponentCommand } from './commands/component.command.js';
 import { runDesignCommand } from './commands/design.command.js';
 import { runDoctorCommand } from './commands/doctor.command.js';
+import { type PackDeployTarget, runPackCommand } from './commands/pack.command.js';
 import { runReelCommand } from './commands/reel.command.js';
 import { runScoutCommand } from './commands/scout.command.js';
 import { runVerifyCommand } from './commands/verify.command.js';
 import { runWorkbenchCommand } from './commands/workbench.command.js';
 import { logger } from './logger.js';
+import { readPackageVersion } from '../utils/package-root.js';
 
 async function main(): Promise<void> {
   const [command, ...rest] = process.argv.slice(2);
 
+  if (command === '--version' || command === '-v') {
+    console.log(readPackageVersion());
+    process.exit(0);
+  }
+
   if (!command || command === '--help' || command === '-h') {
-    console.log(`Product Audit & Design Studio (pas) v2.0.0 — Nativo para Antigravity
+    console.log(`Design Audit Studio (das / pas) v${readPackageVersion()} — Nativo para Antigravity
 Comandos de Auditoría:
-  pas audit --repo <ruta> [--url <url>] [--mode auto|hydrogen-only|argon-only] [--inspection static|live|hybrid] [--output <dir>]
-  pas scout --repo <ruta>
-  pas verify --run-dir <dir>
-  pas apply-theme --run-dir <dir> --repo <ruta> --confirm
+  das audit --repo <ruta> [--url <url>] [--mode auto|hydrogen-only|argon-only] [--inspection static|live|hybrid] [--output <dir>]
+  das scout --repo <ruta>
+  das verify --run-dir <dir>
+  das apply-theme --run-dir <dir> --repo <ruta> --confirm
 
 Comandos de Design Studio (Anti-AI-Slop):
-  pas brief [--out <brief.json>] [--project <nombre>] [--vertical <vertical>] [--yes]
-  pas design [--brief <brief.json>] [--project <nombre>] [--out <dir>] [--mode auto|hydrogen-only|argon-only] [--with-campaign] [--with-reel]
-  pas brand [--brief <brief.json>] [--project <nombre>] [--out <dir>]
-  pas component --name <nombre> [--brief <brief.json>] [--out <dir>]
-  pas reel [--brief <brief.json>] [--format 9x16|16x9|1x1] [--engine auto|remotion|ffmpeg] [--out <dir>]
-  pas campaign [--brief <brief.json>] [--out <dir>]
-  pas workbench --run-dir <dir> [--serve] [--port 4173]
-  pas doctor`);
+  das brief [--out <brief.json>] [--project <nombre>] [--vertical <vertical>] [--locale es|en|it|fr|pt|de] [--yes]
+  das design [--brief <brief.json>] [--project <nombre>] [--locale es|en|it|fr|pt|de] [--out <dir>] [--mode auto|hydrogen-only|argon-only] [--with-campaign] [--with-reel] [--live-qa]
+  das brand [--brief <brief.json>] [--project <nombre>] [--out <dir>]
+  das component --name <nombre> [--brief <brief.json>] [--out <dir>]
+  das reel [--brief <brief.json>] [--format 9x16|16x9|1x1] [--engine auto|remotion|ffmpeg] [--burn-captions] [--out <dir>]
+  das campaign [--brief <brief.json>] [--out <dir>]
+  das pack --run-dir <dir> [--variant a|b|c] --out <dest> [--target netlify|vercel|static]
+  das workbench --run-dir <dir> [--serve] [--port 4173]
+  das doctor`);
     process.exit(0);
   }
 
@@ -54,10 +63,13 @@ Comandos de Design Studio (Anti-AI-Slop):
       brief: { type: 'string' },
       project: { type: 'string' },
       vertical: { type: 'string' },
+      locale: { type: 'string' },
       name: { type: 'string' },
       format: { type: 'string' },
       engine: { type: 'string' },
       source: { type: 'string' },
+      variant: { type: 'string' },
+      target: { type: 'string' },
       port: { type: 'string' },
       confirm: { type: 'boolean', default: false },
       strict: { type: 'boolean', default: true },
@@ -65,6 +77,8 @@ Comandos de Design Studio (Anti-AI-Slop):
       serve: { type: 'boolean', default: false },
       'with-campaign': { type: 'boolean', default: false },
       'with-reel': { type: 'boolean', default: false },
+      'live-qa': { type: 'boolean', default: false },
+      'burn-captions': { type: 'boolean', default: false },
     },
     strict: false,
   });
@@ -107,6 +121,7 @@ Comandos de Design Studio (Anti-AI-Slop):
       out: typeof values.out === 'string' ? values.out : undefined,
       projectName: typeof values.project === 'string' ? values.project : undefined,
       vertical: typeof values.vertical === 'string' ? values.vertical : undefined,
+      locale: typeof values.locale === 'string' ? (values.locale as BriefLocale) : undefined,
       yes: Boolean(values.yes),
       fromFile: typeof values.brief === 'string' ? values.brief : undefined,
     });
@@ -116,10 +131,13 @@ Comandos de Design Studio (Anti-AI-Slop):
       brief: typeof values.brief === 'string' ? values.brief : undefined,
       projectName: typeof values.project === 'string' ? values.project : undefined,
       vertical: typeof values.vertical === 'string' ? values.vertical : undefined,
+      locale: typeof values.locale === 'string' ? (values.locale as BriefLocale) : undefined,
       out: typeof values.out === 'string' ? values.out : (typeof values.output === 'string' ? values.output : undefined),
       mode: rawMode,
       withCampaign: Boolean(values['with-campaign']),
       withReel: Boolean(values['with-reel']),
+      burnCaptions: Boolean(values['burn-captions']),
+      liveQa: Boolean(values['live-qa']),
       yes: Boolean(values.yes),
     });
   } else if (command === 'brand') {
@@ -141,6 +159,7 @@ Comandos de Design Studio (Anti-AI-Slop):
       projectName: typeof values.project === 'string' ? values.project : undefined,
       format: typeof values.format === 'string' ? (values.format as VideoFormat) : undefined,
       engine: typeof values.engine === 'string' ? (values.engine as 'auto' | 'remotion' | 'ffmpeg') : undefined,
+      burnCaptions: Boolean(values['burn-captions']),
       out: typeof values.out === 'string' ? values.out : undefined,
     });
   } else if (command === 'campaign') {
@@ -148,6 +167,13 @@ Comandos de Design Studio (Anti-AI-Slop):
       brief: typeof values.brief === 'string' ? values.brief : undefined,
       projectName: typeof values.project === 'string' ? values.project : undefined,
       out: typeof values.out === 'string' ? values.out : undefined,
+    });
+  } else if (command === 'pack') {
+    exitCode = await runPackCommand({
+      runDir: typeof values['run-dir'] === 'string' ? values['run-dir'] : undefined,
+      variant: typeof values.variant === 'string' ? values.variant : undefined,
+      out: typeof values.out === 'string' ? values.out : (typeof values.output === 'string' ? values.output : undefined),
+      target: typeof values.target === 'string' ? (values.target as PackDeployTarget) : undefined,
     });
   } else if (command === 'workbench') {
     exitCode = await runWorkbenchCommand({

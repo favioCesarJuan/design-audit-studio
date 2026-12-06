@@ -1,6 +1,6 @@
 {
   "name": "design-audit-studio",
-  "version": "2.0.0",
+  "version": "0.2.0-alpha.1",
   "description": "Local multi-agent deterministic CLI & orchestration studio for Anti-AI-Slop UI/brand/video design and full-stack product, UX/UI, data, QA, and marketing audits.",
   "type": "module",
   "bin": {
